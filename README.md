@@ -1,104 +1,87 @@
-# 🎬 Análisis de Sentimiento en Reseñas de Películas (IMDB)
+# Análisis de sentimiento en reseñas de películas (IMDB)
 
-Este repositorio contiene un proyecto práctico de **Procesamiento de Lenguaje Natural (PLN)** enfocado en la clasificación binaria de opiniones. El objetivo principal es predecir si una reseña cinematográfica es **positiva** o **negativa** a partir del texto escrito por el usuario.
+Autor: Cesar X. Diaz
 
-El modelo está construido sobre el popular conjunto de datos **IMDB Dataset**, utilizando técnicas clásicas de vectorización de texto y algoritmos de aprendizaje automático (Machine Learning) supervisado.
+## Descripción
 
----
+Proyecto de **Procesamiento de Lenguaje Natural (PLN)**: un modelo que lee una reseña de película en inglés y predice si es **positiva** o **negativa**. Se usa el conjunto de datos de IMDB (50,000 reseñas: 25,000 positivas y 25,000 negativas).
 
-## 🚀 Características del Proyecto
+Todo el trabajo está en el notebook [`1_analisis_sentimiento.ipynb`](./1_analisis_sentimiento.ipynb), que ya está guardado con sus resultados:
 
-*   **Balanceo de Clases:** Selección de un subconjunto equitativo de 10,000 reseñas (5,000 positivas y 5,000 negativas) para garantizar un entrenamiento balanceado.
-*   **Procesamiento de Texto (TF-IDF):** Extracción de características numéricas mediante *Term Frequency - Inverse Document Frequency* (`TfidfVectorizer`), eliminando palabras vacías (*stop words*) en inglés.
-*   **Clasificador de Soporte Vectorial (SVM):** Uso de una máquina de vectores de soporte (`SVC`) con núcleo lineal para realizar la clasificación, un algoritmo altamente eficiente para datos de texto de alta dimensionalidad.
-*   **Evaluación Completa:** Cálculo de métricas estándar en ciencia de datos como precisión (*Accuracy*), puntuación F1 (*F1-Score*), reporte detallado de clasificación y matriz de confusión.
+1. **Exploración** de los datos.
+2. **Limpieza** del texto: se quitan las etiquetas HTML (`<br />`) con BeautifulSoup y los caracteres raros con expresiones regulares.
+3. **Preparación:** 5,000 reseñas positivas y 5,000 negativas, divididas en 6,700 para entrenar y 3,300 para probar.
+4. **De texto a números** con `TfidfVectorizer(stop_words='english')`: una matriz dispersa de 6,700 reseñas por 44,007 palabras.
+5. **Entrenamiento** de una máquina de vectores de soporte (`SVC(kernel='linear')`) y pruebas con frases nuevas.
+6. **Evaluación:** accuracy, F1 por clase, reporte de clasificación y matriz de confusión.
+7. **Comparación** con regresión logística, Naive Bayes (gaussiano y multinomial) y árbol de decisión.
+8. **Palabras con más peso** hacia positivo y hacia negativo.
 
----
-
-## 📁 Estructura del Repositorio
+## Estructura
 
 ```text
 procesamiento_ln/
 ├── data/
-│   └── IMDB Dataset.csv       # Conjunto de datos con 50,000 reseñas de IMDB
-├── 1_analisis_sentimiento.ipynb # Notebook interactivo de Jupyter con todo el flujo
-├── requirements.txt           # Dependencias y paquetes de Python necesarios
-├── sentiment.png              # Visualización de los resultados del análisis
-├── LICENSE                    # Licencia MIT de distribución
-└── README.md                  # Documentación del proyecto (este archivo)
+│   └── IMDB Dataset.csv            # 50,000 reseñas de IMDB
+├── 1_analisis_sentimiento.ipynb    # Notebook con todo el flujo y sus resultados
+├── requirements.txt                # Dependencias
+├── sentiment.png
+├── LICENSE
+└── README.md
 ```
 
----
+## Instalación
 
-## 🛠️ Requisitos e Instalación
+Se necesita Python 3.10 o más reciente.
 
-Para ejecutar este proyecto de forma local, sigue estos pasos:
-
-### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/tu-usuario/procesamiento_ln.git
+git clone https://github.com/cdiaznomina-bot/procesamiento_ln.git
 cd procesamiento_ln
-```
 
-### 2. Configurar un entorno virtual (Recomendado)
-Crear un entorno virtual con `venv` te ayuda a mantener limpias tus dependencias:
+# Crear y activar el entorno virtual
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # Mac / Linux
 
-**En macOS/Linux:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**En Windows:**
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 3. Instalar las dependencias
-Instala todas las librerías necesarias con el gestor de paquetes de Python (`pip`):
-```bash
+# Instalar las dependencias
 pip install -r requirements.txt
 ```
 
-Las dependencias principales instaladas son:
-*   `pandas` y `numpy` para manipulación de datos.
-*   `scikit-learn` para el procesamiento de texto y modelado predictivo.
-*   `matplotlib` y `seaborn` para la visualización de datos.
-*   `jupyterlab` para ejecutar el cuaderno interactivo.
-
----
-
-## 💻 Flujo de Trabajo en el Notebook
-
-El cuaderno [`1_analisis_sentimiento.ipynb`](./1_analisis_sentimiento.ipynb) está estructurado de la siguiente manera:
-
-1.  **Carga de Datos:** Lectura del archivo `IMDB Dataset.csv` desde la carpeta `data/`.
-2.  **Exploración y Filtrado:** Inspección inicial de los datos y extracción de un subconjunto balanceado de 10,000 reseñas para agilizar el procesamiento sin sacrificar la representatividad.
-3.  **División de Datos:** Separación de los datos en conjuntos de **entrenamiento (67%)** y **prueba (33%)** con `train_test_split`.
-4.  **Extracción de Características:** Transformación del texto a formato numérico con `TfidfVectorizer(stop_words='english')`.
-5.  **Entrenamiento del Modelo:** Ajuste de un clasificador lineal `SVC(kernel='linear')`.
-6.  **Pruebas de Inferencia:** Evaluación manual del modelo ingresando frases personalizadas (ej. *"A good movie"*, *"I did not like this movie at all"*).
-7.  **Evaluación de Métricas:**
-    *   **Precisión (*Accuracy*):** Porcentaje total de predicciones correctas.
-    *   **Puntuación F1 (*F1-Score*):** Media armónica de precisión y exhaustividad para ambas clases (`positive` y `negative`).
-    *   **Reporte de Clasificación:** Tabla detallada con *precision*, *recall* y *f1-score*.
-    *   **Matriz de Confusión:** Tabla que muestra la distribución de verdaderos positivos, verdaderos negativos, falsos positivos y falsos negativos.
-
----
-
-## 📊 Ejecución del Proyecto
-
-Una vez que las dependencias estén instaladas y tu entorno activado, inicia Jupyter Lab:
+Para correr el notebook:
 
 ```bash
 jupyter lab
 ```
 
-Se abrirá una pestaña en tu navegador web. Abre el archivo `1_analisis_sentimiento.ipynb` y ejecuta las celdas secuencialmente para ver el proceso y replicar los resultados del entrenamiento.
+Abre `1_analisis_sentimiento.ipynb` y ejecuta las celdas en orden. Tarda unos minutos (la limpieza de las 50,000 reseñas y el entrenamiento del SVM son los pasos más lentos).
 
----
+## Resultados
 
-## 📄 Licencia
+El SVM lineal clasifica bien el **87.6%** de las reseñas de prueba, con un F1 de 0.88 para las positivas y 0.87 para las negativas.
 
-Este proyecto está bajo la Licencia MIT. Consulta el archivo [LICENSE](./LICENSE) para obtener más detalles.
+### Tabla de modelos
+
+| Modelo | Accuracy |
+|---|---|
+| SVC (lineal) | 0.876 |
+| Regresión logística | 0.876 |
+| MultinomialNB | 0.857 |
+| GaussianNB (3,000 palabras) | 0.802 |
+| Árbol de decisión | 0.704 |
+
+- Los modelos lineales (SVM y regresión logística) son los mejores con texto.
+- `GaussianNB` necesita una matriz densa, así que para ese modelo se usó un TF-IDF limitado a las 3,000 palabras más frecuentes para no llenar la memoria.
+- El árbol de decisión es el peor: con decenas de miles de columnas se sobreajusta.
+
+### Palabras con más peso
+
+- **Hacia positivo:** great, excellent, best, wonderful, perfect, loved, highly, love, brilliant, favorite.
+- **Hacia negativo:** worst, awful, bad, waste, boring, supposed, disappointing, poor, dull, stupid.
+
+### Limitación: la negación
+
+El modelo clasifica "The movie was not bad at all" como negativa. TF-IDF solo cuenta palabras sin importar el orden y, además, "not" se elimina por ser una *stop word*: al modelo solo le llegan `movie` y `bad`. Para mejorarlo se pueden usar n-gramas ("not bad" como un solo término) o modelos que sí leen el orden de las palabras.
+
+## Licencia
+
+MIT. Ver [LICENSE](./LICENSE).
